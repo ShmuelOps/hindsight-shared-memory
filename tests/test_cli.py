@@ -17,6 +17,8 @@ def test_defaults_are_local_and_keyless():
     env = cli.apply_defaults({})
     assert env["HINDSIGHT_API_HOST"] == "127.0.0.1"
     assert env["HINDSIGHT_API_LLM_PROVIDER"] == "claude-code"
+    # the alias, so installs follow the current Haiku instead of a pinned version
+    assert env["HINDSIGHT_API_LLM_MODEL"] == "haiku"
     assert "HINDSIGHT_API_LLM_API_KEY" not in env
     tools = env["HINDSIGHT_API_MCP_ENABLED_TOOLS"].split(",")
     assert "delete_bank" not in tools and "clear_memories" not in tools
