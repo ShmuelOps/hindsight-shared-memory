@@ -18,7 +18,8 @@ DEFAULTS = {
     "HINDSIGHT_API_PORT": "8888",
     # Uses your Claude Code login (Pro/Max subscription); no API key.
     "HINDSIGHT_API_LLM_PROVIDER": "claude-code",
-    "HINDSIGHT_API_LLM_MODEL": "claude-haiku-4-5",
+    # The Claude Code alias, not a pinned version: it follows the current Haiku.
+    "HINDSIGHT_API_LLM_MODEL": "haiku",
     # ONNX embeddings + FlashRank reranker: no PyTorch.
     "HINDSIGHT_API_EMBEDDINGS_PROVIDER": "onnx",
     "HINDSIGHT_API_RERANKER_PROVIDER": "flashrank",
