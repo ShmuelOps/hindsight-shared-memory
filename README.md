@@ -43,7 +43,7 @@ skill for explicit memory work.
 | | Upstream default | Here |
 |---|---|---|
 | Bind address (API and UI) | `0.0.0.0`: your whole network, no auth | `127.0.0.1` |
-| LLM | OpenAI (API key) | `claude-code` + `claude-haiku-4-5`, no key |
+| LLM | OpenAI (API key) | `claude-code` + `haiku`, no key |
 | Install size | 1.8 GB (PyTorch) | ~0.8 GB (ONNX + FlashRank) |
 | Offline start | Checks Hugging Face on every start | Offline once the models are cached |
 | Reranker cache | `/tmp`, wiped on reboot | `~/.cache/hindsight-shared-memory` |
@@ -73,7 +73,7 @@ your `HINDSIGHT_*` variables into the daemon.
 | `HINDSIGHT_API_PORT` | `8888` | If you change it, pass the new `--api-url` to the plugin and the UI |
 | `HINDSIGHT_UI_PORT` | `9999` | Used by `install-ui` |
 | `HINDSIGHT_API_LLM_PROVIDER` | `claude-code` | Or `ollama`, `openai`, `anthropic`, … or `none` (storage and search only) |
-| `HINDSIGHT_API_LLM_MODEL` | `claude-haiku-4-5` | Sonnet extracts more thoroughly but is much slower (~30 s per retain in testing) |
+| `HINDSIGHT_API_LLM_MODEL` | `haiku` | The Claude Code alias, so it follows the current Haiku; set a full model id to pin a version. Sonnet extracts more thoroughly but is much slower (~30 s per retain in testing) |
 | `HINDSIGHT_API_EMBEDDINGS_PROVIDER` | `onnx` | Model `intfloat/multilingual-e5-small` |
 | `HINDSIGHT_API_RERANKER_PROVIDER` | `flashrank` | Cached in `~/.cache/hindsight-shared-memory/flashrank` |
 | `HINDSIGHT_API_DATABASE_URL` | `pg0://hindsight-shared:5488` | Data in `~/.pg0/instances/hindsight-shared/`. Or a `postgresql://` URL |
