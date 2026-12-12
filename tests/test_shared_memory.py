@@ -67,12 +67,12 @@ def server(tmp_path_factory):
 
 async def _session_call(url: str, tool: str | None = None, args: dict | None = None):
     """Open a fresh MCP session (= one independent agent), optionally call a tool."""
-    async with streamable_http_client(url) as (r, w), ClientSession(r, w) as s:
+    async with streamable_http_client(url) as (r, w, *_), ClientSession(r, w) as s:
         await s.initialize()
         if tool is None:
             return {t.name for t in (await s.list_tools()).tools}
         res = await s.call_tool(tool, args or {})
-        assert not res.is_error, res.content
+        assert not res.isError, res.content
         return res.content[0].text
 
 

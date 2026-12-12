@@ -153,5 +153,6 @@ Your memories stay in `~/.pg0/instances/hindsight-shared/`. Delete that folder t
 | Stuck on the first start on some networks | Broken IPv6 can stall model downloads. Turn Wi-Fi IPv6 off (System Settings → Wi-Fi → Details → TCP/IP → Configure IPv6: Link-local only), or run `hindsight-shared-memory serve` once on another network |
 | Claude doesn't remember | Plugin log: `~/.hindsight/coding-agents-logs/plugin.log`. Check that `autoInject` is `recall` (step 5) |
 | Memory exists but is never injected | `grep inject_recall_failed ~/.hindsight/coding-agents-logs/diag.jsonl`. Raise `injectTimeoutMs` (step 5) |
+| Telemetry shows `hindsight_tools` calls `REJECTED by config` | You're on hindsight-api below 1.2, which used tool calls. Upgrade (see Update) |
 | UI shows no banks | Is the server healthy? Restart the UI with `hindsight-shared-memory install-ui` |
 | Port 8888, 9999 or 5488 already in use | `HINDSIGHT_API_PORT=… hindsight-shared-memory install-service` and/or `HINDSIGHT_UI_PORT=… hindsight-shared-memory install-ui`, then pass the new `--api-url` to the plugin |
