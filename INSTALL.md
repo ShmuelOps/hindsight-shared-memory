@@ -45,24 +45,6 @@ curl http://127.0.0.1:8888/health     # {"status":"healthy","database":"connecte
 The daemon starts at every login and restarts if it crashes. Its log is
 `~/Library/Logs/hindsight-shared-memory.log`.
 
-### Stop "REJECTED by config" tool calls (recommended)
-
-The server's Claude calls run with an empty config and use tools named `mcp__hindsight_tools__*`. When Hindsight
-needs one specific tool (for example `done`), it allows only that tool. The model still sees the others and
-sometimes calls `recall` or `search_observations`, and Claude Code rejects those calls. Memory still works,
-because Hindsight reads the tool request rather than its result. The rejections do show up in your
-organization's Claude Code telemetry as `mcp_tool · REJECTED by config`. To keep every Hindsight tool allowed
-(the prompt still forces the tool Hindsight wants):
-
-```bash
-F=$(ls "$(uv tool dir)"/hindsight-shared-memory/lib/python3.*/site-packages/hindsight_api/engine/providers/claude_code_llm.py)
-sed -i '' 's/^\( *\)allowed_tool_names = \[forced_tool_mcp_name\]$/\1pass  # keep every tool allowed: narrowing only makes the CLI reject the others ("REJECTED by config")/' "$F"
-grep -c 'REJECTED by config' "$F"     # 1 = patched
-hindsight-shared-memory install-service      # restart the server
-```
-
-This edits the installed package, so an upgrade undoes it. Run it again after every update (see Update).
-
 ## 4. Run the web UI as a daemon
 
 ```bash
@@ -152,8 +134,6 @@ hindsight-shared-memory install-ui           # re-pin the UI to the new version
 npx -y @vectorize-io/hindsight-coding-agents@latest update
 ```
 
-Then re-apply the "REJECTED by config" patch from step 3. The upgrade replaces the patched file.
-
 ## Uninstall
 
 ```bash
@@ -173,6 +153,6 @@ Your memories stay in `~/.pg0/instances/hindsight-shared/`. Delete that folder t
 | Stuck on the first start on some networks | Broken IPv6 can stall model downloads. Turn Wi-Fi IPv6 off (System Settings → Wi-Fi → Details → TCP/IP → Configure IPv6: Link-local only), or run `hindsight-shared-memory serve` once on another network |
 | Claude doesn't remember | Plugin log: `~/.hindsight/coding-agents-logs/plugin.log`. Check that `autoInject` is `recall` (step 5) |
 | Memory exists but is never injected | `grep inject_recall_failed ~/.hindsight/coding-agents-logs/diag.jsonl`. Raise `injectTimeoutMs` (step 5) |
-| Telemetry shows `hindsight_tools` calls `REJECTED by config` | Apply the patch in step 3. Re-apply it after every upgrade |
+| Telemetry shows `hindsight_tools` calls `REJECTED by config` | You're on hindsight-api below 1.2, which used tool calls. Upgrade (see Update) |
 | UI shows no banks | Is the server healthy? Restart the UI with `hindsight-shared-memory install-ui` |
 | Port 8888, 9999 or 5488 already in use | `HINDSIGHT_API_PORT=… hindsight-shared-memory install-service` and/or `HINDSIGHT_UI_PORT=… hindsight-shared-memory install-ui`, then pass the new `--api-url` to the plugin |
